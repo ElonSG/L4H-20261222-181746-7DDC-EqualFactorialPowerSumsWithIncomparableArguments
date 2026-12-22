@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f764c8e7c67447222c2c5f9b0ba81d6bbbe01a865292a49f9f92d5f98dcdc938",
-      "source": {
-        "revision": "c48456457164af2dd43303e7aa4c970170f8d011",
-        "path": "README.md",
-        "sha256": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2",
-        "authors": [
-          "Hidden-246"
-        ],
-        "locator": "MathOverflow 510636, revision 9, first paragraph including the displayed equality",
-        "prior_credit": "Hidden-246 posed the question on MathOverflow. Revision 1 specifies positive exponents. Revision 9 gives the displayed equation. Saša Novaković studies related equations with two parameters and prescribed exponents."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist disjoint nonempty finite sets $A,K$ of positive integers and positive integer exponents $d_a$ for $a\\in A$ and $\\ell_k$ for $k\\in K$ such that for any distinct $x,y\\in A\\cup K$ one has $x\\nmid y$ and $y\\nmid x$, and $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$",
@@ -35,7 +23,43 @@
           "title": "下标两两互不整除的两组阶乘幂之和能否相等？",
           "value": "问题考察在所有阶乘下标两两互不整除时，两组阶乘幂之和能否相等。各项的指数可以独立选取。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Singleton sets are allowed. The sides need not have the same size. Empty sets, zero exponents and repeated arguments are excluded. A zero argument could not occur even if allowed, since every other integer divides zero.",
+        "correspondence": {
+          "conclusion": "Do there exist disjoint nonempty finite sets $A,K$ of positive integers and positive integer exponents $d_a$ for $a\\in A$ and $\\ell_k$ for $k\\in K$ such that for any distinct $x,y\\in A\\cup K$ one has $x\\nmid y$ and $y\\nmid x$, and $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$",
+          "correspondence": "Finite sets enforce distinct indices. The two exponent functions are read only on their respective sets. Any assignment on a finite set extends to a function on the naturals. Disjointness prevents reuse across sums. Quantification over the union tests divisibility of all distinct arguments before factorials are taken. Each sum contains one term per argument.",
+          "definitions": "The nondivisibility condition concerns the arguments of the factorials, within each set and across the two sets. Each argument occurs once. Exponents may repeat. Revision 1 explicitly requires positive exponents and fixes that convention for $\\mathbb N$ in revision 9.",
+          "hypotheses": "The nondivisibility condition concerns the arguments of the factorials, within each set and across the two sets. Each argument occurs once. Exponents may repeat. Revision 1 explicitly requires positive exponents and fixes that convention for $\\mathbb N$ in revision 9.",
+          "reviewer": "site-review-eE0H0gvBu9wnInq8swQTgfAHxIqrL6YxA7uCw_lV7G4",
+          "scope": "Singleton sets are allowed. The sides need not have the same size. Empty sets, zero exponents and repeated arguments are excluded. A zero argument could not occur even if allowed, since every other integer divides zero.",
+          "source_statement": "Do there exist disjoint nonempty finite sets $A,K$ of positive integers and positive integer exponents $d_a$ for $a\\in A$ and $\\ell_k$ for $k\\in K$ such that for any distinct $x,y\\in A\\cup K$ one has $x\\nmid y$ and $y\\nmid x$, and $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$"
+        },
+        "dependencies": "Finite sets, natural numbers, disjointness, divisibility, factorials, exponentiation and finite sums.",
+        "domains": "The nondivisibility condition concerns the arguments of the factorials, within each set and across the two sets. Each argument occurs once. Exponents may repeat. Revision 1 explicitly requires positive exponents and fixes that convention for $\\mathbb N$ in revision 9.",
+        "evidence": {
+          "audit_sha256": "ffc6c8d738a411d8a6f1d904a787ef564ea4712933f7d59ef34ede7f39389994",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8444d12c6cbf6e6d1f665f312edd8644d3b4379a3cebe9c801732b1ba1065b85"
+        },
+        "nonvacuity": "The singleton sets containing two and three with both exponents one meet the side conditions.",
+        "preparer": "site-publication-c48456457164af2dd43303e7aa4c970170f8d011",
+        "reviewer": "site-review-eE0H0gvBu9wnInq8swQTgfAHxIqrL6YxA7uCw_lV7G4",
+        "source_sha256": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2",
+        "target_digest": "f764c8e7c67447222c2c5f9b0ba81d6bbbe01a865292a49f9f92d5f98dcdc938"
+      },
+      "source": {
+        "authors": [
+          "Hidden-246"
+        ],
+        "locator": "MathOverflow 510636, revision 9, first paragraph including the displayed equality",
+        "path": "README.md",
+        "prior_credit": "Hidden-246 posed the question on MathOverflow. Revision 1 specifies positive exponents. Revision 9 gives the displayed equation. Saša Novaković studies related equations with two parameters and prescribed exponents.",
+        "revision": "c48456457164af2dd43303e7aa4c970170f8d011",
+        "sha256": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2"
+      },
+      "state": "ready",
+      "target_digest": "f764c8e7c67447222c2c5f9b0ba81d6bbbe01a865292a49f9f92d5f98dcdc938"
     }
   }
 }
