@@ -1,0 +1,13 @@
+import Prefix
+import SmallestPair
+import Singleton
+import Valuation
+
+#print axioms FactorialPowerResearch.exact_prefix_reduction
+#print axioms FactorialPowerResearch.smallest_pair_constraints
+#print axioms FactorialPowerResearch.no_all_prime_indices
+#print axioms FactorialPowerResearch.minimum_exponent
+#print axioms FactorialPowerResearch.opposing_exponent_larger
+#print axioms FactorialPowerResearch.noTwoSingletons
+#print axioms FactorialPowerResearch.not_unique_minimum_valuation
+#print axioms FactorialPowerResearch.exponent_minimum_obstruction
