@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton on either side is allowed. Either empty side is excluded even if a zero sum were otherwise possible.",
+      "clause": "sets",
+      "conclusion": "Two finite sides are present in the sum equality with their own choices of indices.",
+      "definitions": "Finite sets encode each index once, regardless of the way the source lists set elements.",
+      "dependencies": "The finite-set sum uses each index once and requires no order for the summands.",
+      "hypotheses": "Each side has at least one index and the two sides share no index.",
+      "nonvacuity": "The sets with indices three and five on one side and seven on the other meet the set guards.",
+      "quantifiers": "There exist two independently chosen finite sets of natural-number indices.",
+      "scope_and_credit": "The opening sentence of the ninth revision specifies both nonempty finite sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one divides every other index. It cannot occur in a joint antichain with at least two members.",
+      "clause": "positive",
+      "conclusion": "Requiring positive indices preserves all possible witnesses under the source restrictions.",
+      "definitions": "An index is positive when it is strictly above zero in the natural order.",
+      "dependencies": "The two nonempty disjoint sets and the divisibility guard justify the exclusion at the natural-number boundary.",
+      "hypotheses": "If the notation allowed zero, every other positive index would divide zero. The joint antichain therefore excludes it anyway.",
+      "nonvacuity": "Indices two and three are both positive and incomparable, so the positivity guard permits genuine choices.",
+      "quantifiers": "The index positivity check ranges over every member of the union.",
+      "scope_and_credit": "The target uses the positive interpretation consistent with the two source revisions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides can be singletons, but taking the same singleton twice violates disjointness.",
+      "clause": "separate",
+      "conclusion": "An equal factorial power cannot be moved unchanged to both sides by repeating its index.",
+      "definitions": "The finite sets do not have a common element, independently of which exponents are assigned.",
+      "dependencies": "The finite-set disjointness operation imposes no extra restrictions on membership beyond absence of a shared index.",
+      "hypotheses": "Members are distinct within a set by construction, and disjointness provides distinctness across the sides.",
+      "nonvacuity": "The sets containing two and three separately satisfy disjointness and can be assigned different exponents.",
+      "quantifiers": "Disjointness is required between the two finite sets chosen in the existential statement.",
+      "scope_and_credit": "The first paragraph of revision nine explicitly states that the intersection is empty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs containing the same index are excluded from the comparison, avoiding self-divisibility as a false failure.",
+      "clause": "indices",
+      "conclusion": "Every pair of different indices is incomparable under natural-number divisibility.",
+      "definitions": "The compared numbers are the factorial indices before any factorial or power is applied.",
+      "dependencies": "Membership in the union retains the same tests when each index is used on only one side.",
+      "hypotheses": "The guard excludes divisibility in either direction when two union members are distinct.",
+      "nonvacuity": "Three, five and seven satisfy all the required tests, while three and six fail them.",
+      "quantifiers": "Both index variables range over the full union, covering pairs within one side and across the sides.",
+      "scope_and_credit": "The scope comes from the first paragraph of revision nine and is reflected in both public languages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict distinctness premise leaves the always-true relation that an index divides itself outside the test.",
+      "clause": "forward",
+      "conclusion": "The ordered pair fails the guard whenever the first index divides the second.",
+      "definitions": "Natural-number divisibility means that the second index is a natural multiple of the first.",
+      "dependencies": "The Lean relation uses the divisibility of natural indices and does not test their factorials.",
+      "hypotheses": "The comparison is made only after verifying both union memberships and inequality of the indices.",
+      "nonvacuity": "The ordered pair three and six is excluded, while the ordered pair two and three passes this direction.",
+      "quantifiers": "The forward test is universal over two distinct union members in their given order.",
+      "scope_and_credit": "This clause represents the first of the two explicit nondivisibility statements in the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the ordered pair six and three, this reverse direction excludes the pair directly.",
+      "clause": "backward",
+      "conclusion": "Both orientations of divisibility are absent for every allowed pair.",
+      "definitions": "The second index must not divide the first under the standard divisibility relation.",
+      "dependencies": "Universal quantification would recover the reverse direction by swapping arguments. The target explicitly states both source tests.",
+      "hypotheses": "The hypotheses require different indices from the same union used by the other direction.",
+      "nonvacuity": "The ordered pair two and three passes both orientations, demonstrating that the guard is satisfiable.",
+      "quantifiers": "The reverse test has the same domain as the forward test, with the two roles exchanged.",
+      "scope_and_credit": "Revision nine prints each orientation, and both are retained in the public statements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If zero were permitted, the distinct singleton indices two and three would give equal terms of one. The original convention excludes this case.",
+      "clause": "powers",
+      "conclusion": "Exponents can vary independently and may repeat. Only their values on the respective sides affect the sums.",
+      "definitions": "Every term is the natural factorial of its index raised to the exponent associated with that index.",
+      "dependencies": "The natural factorial and exponentiation definitions implement the composition in the displayed equation.",
+      "hypotheses": "The first revision explicitly requires positive exponents, and the formal guard enforces the same domain.",
+      "nonvacuity": "Choosing exponents two and one for indices three and five produces actual terms thirty-six and one hundred twenty.",
+      "quantifiers": "Each side has a separate natural-valued exponent function with positivity checked on that side.",
+      "scope_and_credit": "The first revision resolves the convention for natural exponents used in the later text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unconstrained identity or an identity with a zero exponent does not answer the intended question.",
+      "clause": "possible",
+      "conclusion": "A proof of the target supplies a witness, and a refutation rules out every such witness.",
+      "definitions": "The answer sought is whether a witness exists for the single displayed equation under the stated constraints.",
+      "dependencies": "The related paper fixes cross exponents and adds ordinary power terms, which do not give the required general witness or obstruction.",
+      "hypotheses": "Disjointness, nonemptiness, positivity and the joint antichain all apply to that same candidate witness.",
+      "nonvacuity": "The guards are compatible as shown by three, five and seven. The checked trial sums are unequal, leaving the general equality undecided.",
+      "quantifiers": "Existential quantification asks for some pair of sets and some assignments of exponents satisfying all guards.",
+      "scope_and_credit": "Revision nine is a standalone existence question by its MathOverflow author. The retrieved public answer and comment lists were empty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even size-one sides must have equal positive powers. A shared index is forbidden before cancellation issues arise.",
+      "clause": "equality",
+      "conclusion": "The natural-number values of the two finite sums must be equal with no additional terms.",
+      "definitions": "On each side the finite sum enumerates every chosen index and raises its factorial to its assigned exponent.",
+      "dependencies": "The use of exact natural-number operations preserves the mathematical sum and equality without a numerical approximation.",
+      "hypotheses": "The indices and exponents obey the original guards before applying the exact equation.",
+      "nonvacuity": "The control with left terms thirty-six and one hundred twenty and right term five thousand forty distinguishes the two expressions.",
+      "quantifiers": "The equality compares the two chosen sums after all indices and exponents are fixed.",
+      "scope_and_credit": "The concluding display of revision nine contains precisely these two factorial-power sums.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8444d12c6cbf6e6d1f665f312edd8644d3b4379a3cebe9c801732b1ba1065b85",
+  "repository": "lean4human/L4H-20261222-181746-7DDC-EqualFactorialPowerSumsWithIncomparableArguments",
+  "reviewer_operation": "site-review-eE0H0gvBu9wnInq8swQTgfAHxIqrL6YxA7uCw_lV7G4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the unique mathematical question against both native revision records, the complete bilingual publication and the elaborated Lean input. The finite sets, joint antichain, index and exponent conventions and exact equality all match the source.",
+  "source_digest": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2",
+  "target_id": "proposition"
+}

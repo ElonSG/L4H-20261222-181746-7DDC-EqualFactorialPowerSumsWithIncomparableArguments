@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "nonempty finite sets",
+      "id": "sets",
+      "lean_fragment": "A.Nonempty ∧ K.Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\subset\\mathbb{N}",
+      "id": "positive",
+      "lean_fragment": "∀ x ∈ A ∪ K, 0 < x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A\\cap K=\\varnothing",
+      "id": "separate",
+      "lean_fragment": "Disjoint A K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x,y\\in A\\cup K",
+      "id": "indices",
+      "lean_fragment": "∀ x ∈ A ∪ K, ∀ y ∈ A ∪ K, x ≠ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x\\nmid y",
+      "id": "forward",
+      "lean_fragment": "¬ x ∣ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "y\\nmid x",
+      "id": "backward",
+      "lean_fragment": "¬ y ∣ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_1,\\ldots,d_c,\\ell_1,\\ldots,\\ell_m\\in\\mathbb{N}",
+      "id": "powers",
+      "lean_fragment": "(∀ a ∈ A, 0 < d a) ∧ (∀ k ∈ K, 0 < e k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it possible that",
+      "id": "possible",
+      "lean_fragment": "∃ (A K : Finset ℕ) (d e : ℕ → ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^{c}(a_i!)^{d_i}=\\sum_{j=1}^{m}(k_j!)^{\\ell_j}",
+      "id": "equality",
+      "lean_fragment": "(∑ a ∈ A, (Nat.factorial a) ^ (d a)) = ∑ k ∈ K, (Nat.factorial k) ^ (e k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c48456457164af2dd43303e7aa4c970170f8d011",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether equality between two sums of powers of factorials can occur when no argument on either side divides another. Each exponent can be chosen independently.",
+      "credit": "Hidden-246 posed the question on MathOverflow. Revision 1 specifies positive exponents. Revision 9 gives the displayed equation. Saša Novaković studies related equations with two parameters and prescribed exponents.",
+      "motivation": "Could different sets of factorials give the same sum after raising each factorial to its own positive power?",
+      "statement": "Do there exist disjoint nonempty finite sets $A,K$ of positive integers and positive integer exponents $d_a$ for $a\\in A$ and $\\ell_k$ for $k\\in K$ such that for any distinct $x,y\\in A\\cup K$ one has $x\\nmid y$ and $y\\nmid x$, and $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$",
+      "title": "Can disjoint sets of factorial powers with incomparable indices have equal sums?"
+    },
+    "zh": {
+      "contribution": "问题考察在所有阶乘下标两两互不整除时，两组阶乘幂之和能否相等。各项的指数可以独立选取。",
+      "credit": "Hidden-246 在 MathOverflow 提出此问，首版指明指数为正整数，第九版列出所求等式。Saša Novaković 研究了仅含两个参数且指数依给定规则确定的一类相关方程。",
+      "motivation": "两组不同的阶乘各自取正整数次幂后，能否得到相同的和？",
+      "statement": "是否存在两个互不相交的非空有限正整数集 $A,K$，并能为每个 $a\\in A$ 和每个 $k\\in K$ 分别选取正整数指数 $d_a$ 和 $\\ell_k$，使得对于任意两个不同的 $x,y\\in A\\cup K$ 都有 $x\\nmid y$ 且 $y\\nmid x$，同时满足 $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$",
+      "title": "下标两两互不整除的两组阶乘幂之和能否相等？"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-181746-7DDC-EqualFactorialPowerSumsWithIncomparableArguments",
+  "review_scope": {
+    "boundary_cases": "Singleton sets are allowed. The sides need not have the same size. Empty sets, zero exponents and repeated arguments are excluded. A zero argument could not occur even if allowed, since every other integer divides zero.",
+    "correspondence": {
+      "conclusion": "Do there exist disjoint nonempty finite sets $A,K$ of positive integers and positive integer exponents $d_a$ for $a\\in A$ and $\\ell_k$ for $k\\in K$ such that for any distinct $x,y\\in A\\cup K$ one has $x\\nmid y$ and $y\\nmid x$, and $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$",
+      "correspondence": "Finite sets enforce distinct indices. The two exponent functions are read only on their respective sets. Any assignment on a finite set extends to a function on the naturals. Disjointness prevents reuse across sums. Quantification over the union tests divisibility of all distinct arguments before factorials are taken. Each sum contains one term per argument.",
+      "definitions": "The nondivisibility condition concerns the arguments of the factorials, within each set and across the two sets. Each argument occurs once. Exponents may repeat. Revision 1 explicitly requires positive exponents and fixes that convention for $\\mathbb N$ in revision 9.",
+      "hypotheses": "The nondivisibility condition concerns the arguments of the factorials, within each set and across the two sets. Each argument occurs once. Exponents may repeat. Revision 1 explicitly requires positive exponents and fixes that convention for $\\mathbb N$ in revision 9.",
+      "reviewer": "site-review-eE0H0gvBu9wnInq8swQTgfAHxIqrL6YxA7uCw_lV7G4",
+      "scope": "Singleton sets are allowed. The sides need not have the same size. Empty sets, zero exponents and repeated arguments are excluded. A zero argument could not occur even if allowed, since every other integer divides zero.",
+      "source_statement": "Do there exist disjoint nonempty finite sets $A,K$ of positive integers and positive integer exponents $d_a$ for $a\\in A$ and $\\ell_k$ for $k\\in K$ such that for any distinct $x,y\\in A\\cup K$ one has $x\\nmid y$ and $y\\nmid x$, and $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$"
+    },
+    "dependencies": "Finite sets, natural numbers, disjointness, divisibility, factorials, exponentiation and finite sums.",
+    "domains": "The nondivisibility condition concerns the arguments of the factorials, within each set and across the two sets. Each argument occurs once. Exponents may repeat. Revision 1 explicitly requires positive exponents and fixes that convention for $\\mathbb N$ in revision 9.",
+    "nonvacuity": "The singleton sets containing two and three with both exponents one meet the side conditions.",
+    "preparer": "site-publication-c48456457164af2dd43303e7aa4c970170f8d011",
+    "reviewer": "site-review-eE0H0gvBu9wnInq8swQTgfAHxIqrL6YxA7uCw_lV7G4",
+    "source_sha256": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2",
+    "target_digest": "f764c8e7c67447222c2c5f9b0ba81d6bbbe01a865292a49f9f92d5f98dcdc938"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hidden-246"
+    ],
+    "locator": "MathOverflow 510636, revision 9, first paragraph including the displayed equality",
+    "path": "README.md",
+    "prior_credit": "Hidden-246 posed the question on MathOverflow. Revision 1 specifies positive exponents. Revision 9 gives the displayed equation. Saša Novaković studies related equations with two parameters and prescribed exponents.",
+    "revision": "c48456457164af2dd43303e7aa4c970170f8d011",
+    "sha256": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2"
+  },
+  "source_digest": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2",
+  "sources": {
+    "README.md": {
+      "sha256": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Finset.Lattice.Union\nimport Mathlib.Data.Finset.Disjoint\n\ndef wishpool_target_prop : Prop :=\n  ∃ (A K : Finset ℕ) (d e : ℕ → ℕ),\n    A.Nonempty ∧ K.Nonempty ∧ Disjoint A K ∧\n    (∀ x ∈ A ∪ K, 0 < x) ∧\n    (∀ x ∈ A ∪ K, ∀ y ∈ A ∪ K, x ≠ y → ¬ x ∣ y ∧ ¬ y ∣ x) ∧\n    (∀ a ∈ A, 0 < d a) ∧ (∀ k ∈ K, 0 < e k) ∧\n    (∑ a ∈ A, (Nat.factorial a) ^ (d a)) = ∑ k ∈ K, (Nat.factorial k) ^ (e k)\n",
+    "state": "preparing",
+    "target_digest": "f764c8e7c67447222c2c5f9b0ba81d6bbbe01a865292a49f9f92d5f98dcdc938"
+  },
+  "target_id": "proposition"
+}
