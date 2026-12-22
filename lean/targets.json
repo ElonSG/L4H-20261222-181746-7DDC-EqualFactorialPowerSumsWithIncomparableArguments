@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-181746-7DDC-EqualFactorialPowerSumsWithIncomparableArguments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f764c8e7c67447222c2c5f9b0ba81d6bbbe01a865292a49f9f92d5f98dcdc938",
+      "source": {
+        "revision": "c48456457164af2dd43303e7aa4c970170f8d011",
+        "path": "README.md",
+        "sha256": "4accb4616ae212fbd016e58eb638053d042b2022942653c142895467d9850cc2",
+        "authors": [
+          "Hidden-246"
+        ],
+        "locator": "MathOverflow 510636, revision 9, first paragraph including the displayed equality",
+        "prior_credit": "Hidden-246 posed the question on MathOverflow. Revision 1 specifies positive exponents. Revision 9 gives the displayed equation. Saša Novaković studies related equations with two parameters and prescribed exponents."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist disjoint nonempty finite sets $A,K$ of positive integers and positive integer exponents $d_a$ for $a\\in A$ and $\\ell_k$ for $k\\in K$ such that for any distinct $x,y\\in A\\cup K$ one has $x\\nmid y$ and $y\\nmid x$, and $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$",
+          "title": "Can disjoint sets of factorial powers with incomparable indices have equal sums?",
+          "value": "The question asks whether equality between two sums of powers of factorials can occur when no argument on either side divides another. Each exponent can be chosen independently."
+        },
+        "zh": {
+          "statement": "是否存在两个互不相交的非空有限正整数集 $A,K$，并能为每个 $a\\in A$ 和每个 $k\\in K$ 分别选取正整数指数 $d_a$ 和 $\\ell_k$，使得对于任意两个不同的 $x,y\\in A\\cup K$ 都有 $x\\nmid y$ 且 $y\\nmid x$，同时满足 $$\\sum_{a\\in A}(a!)^{d_a}=\\sum_{k\\in K}(k!)^{\\ell_k}\\,?$$",
+          "title": "下标两两互不整除的两组阶乘幂之和能否相等？",
+          "value": "问题考察在所有阶乘下标两两互不整除时，两组阶乘幂之和能否相等。各项的指数可以独立选取。"
+        }
+      }
+    }
+  }
 }
