@@ -98,6 +98,24 @@ formal prefix theorem. They are not a Lean proof of the whole bounded search
 space. In particular they do not prove nonexistence for arbitrary indices,
 exponents or numbers of terms.
 
+## Parity of the minimum two-adic valuation
+
+In `Parity.lean`, `valuation_count_parity` applies to equal sums of positive
+integers. If all terms have two-adic valuation at least a common index, the
+counts of terms with valuation exactly that index on each side have the same
+parity. Their total is even by `minimum_count_is_even`. Reducing modulo the
+next power of two, a term at the index contributes the common power of two,
+and every term of higher valuation contributes zero.
+
+An odd number of terms attaining the minimum excludes a factorial-power
+equality. The unrestricted existence question remains open.
+
+To reproduce with the pinned library path, run from the topic root:
+
+```sh
+elan run leanprover/lean4:v4.35.0 lean -DwarningAsError=true research/factorial-power-prefix/Parity.lean
+```
+
 ## Remaining question and sources
 
 Can some prime or factorial cutoff guarantee an incompatible signed prefix
